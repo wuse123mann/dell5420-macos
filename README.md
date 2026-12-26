@@ -15,7 +15,7 @@ Stand: 26.12.2026.
 | WLAN (AX201) | ✅ läuft | AirportItlwm-Tahoe 2.4.0-alpha |
 | LAN (I219-LM) | ✅ | IntelMausi 1.0.8 |
 | Touchpad mit Gesten | ✅ läuft | VoodooI2C Nightly `0271bbd` + SSDT-XOSI |
-| Tastatur | ✅ | VoodooPS2 |
+| Tastatur | ✅ | VoodooPS2, deutsche PC-Belegung: ISO, Strg = Cmd, Layout „Deutsch PC“, siehe [keyboard/](keyboard/LIESMICH.md) |
 | Helligkeit (Regler) | ✅ | SSDT-PNLF (UID 19 für WhateverXe) |
 | Helligkeit (Fn-Tasten) | ✅ läuft (bestätigt 17.11.) | SSDT-BRT6 + exakter XOSI-Patch, siehe [Helligkeitstasten](#helligkeitstasten) |
 | USB-Map | ⚠️ eingebaut, noch nicht bestätigt | UTBMap.kext aus den ACPI-Tabellen |
@@ -46,6 +46,7 @@ EFI/                     fertige EFI (OpenCore RELEASE, ohne Verbose)
 config-verbose.plist     gleiche Config mit -v, Textmenü und Bildschirm-Log (Fallback)
 Diagnose/                Diagnose-Config für die Helligkeitstasten (tippt Marker-Buchstaben)
 acpi-src/                Quellcode der SSDTs (.dsl)
+keyboard/                Tastaturlayout „Deutsch PC“ + Anleitung
 tools/                   Hilfsskripte (Linux-Symbol, NHLT-Auswertung)
 docs/                    Vorschau, Changelog, Komponenten
 ```

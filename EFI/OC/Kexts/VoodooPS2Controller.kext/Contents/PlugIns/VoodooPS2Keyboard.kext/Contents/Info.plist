@@ -290,6 +290,9 @@
 						<string>;Items must be strings in the form of scanfrom=scanto (in hex)</string>
 						<string>e027=0;disable discrete fnkeys toggle</string>
 						<string>e028=0;disable discrete trackpad toggle</string>
+						<string>1d=e05b;Dell 5420: left Ctrl acts as Windows key -&gt; Command (Ctrl+C/V like Windows)</string>
+						<string>e05b=1d;Dell 5420: Windows key acts as Ctrl -&gt; Control</string>
+						<string>e01d=e05c;Dell 5420: right Ctrl -&gt; right Command</string>
 					</array>
 					<key>HIDF12EjectDelay</key>
 					<integer>250</integer>
@@ -308,7 +311,7 @@
 					<key>Swap command and option</key>
 					<false/>
 					<key>Use ISO layout keyboard</key>
-					<false/>
+					<true/>
 					<key>alt_handler_id</key>
 					<integer>3</integer>
 				</dict>
