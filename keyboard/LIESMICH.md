@@ -23,8 +23,9 @@ Zwei Teile, die zusammengehören:
 ## Installation
 1. Neue `VoodooPS2Controller.kext` in `EFI/OC/Kexts/` ersetzen (config.plist bleibt unverändert).
 2. `Deutsch PC.bundle` nach `~/Library/Keyboard Layouts/` kopieren (Finder: Gehe zu → Gehe zum Ordner …).
-3. Neu starten.
-4. Systemeinstellungen → Tastatur → Texteingabe → Bearbeiten → `+` → **Deutsch** → **Deutsch PC** hinzufügen, das bisherige „Deutsch“ entfernen.
+3. Quarantäne entfernen (sonst ignoriert macOS das Layout): `xattr -dr com.apple.quarantine ~/Library/Keyboard\ Layouts/Deutsch\ PC.bundle`
+4. Neu starten.
+5. Systemeinstellungen → Tastatur → Texteingabe → Bearbeiten → `+` → **Deutsch** → **Deutsch PC** hinzufügen, in der Menüleiste auf „Deutsch PC“ umschalten, dann das bisherige „Deutsch“ entfernen.
 
 Falls in den Systemeinstellungen unter Tastatur → Sondertasten Strg und Befehl vertauscht wurden: dort zurück auf Standard stellen, sonst wird doppelt getauscht.
 Im Terminal ist das Abbrechen (Ctrl + C) jetzt Windows-Taste + C.

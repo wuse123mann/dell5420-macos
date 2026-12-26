@@ -96,14 +96,9 @@ def enc(s):
         o = ord(ch)
         if o < 0x20 or o == 0x7F:
             out.append("&#x%04X;" % o)
-        elif ch == "&":
-            out.append("&amp;")
-        elif ch == "<":
-            out.append("&lt;")
-        elif ch == ">":
-            out.append("&gt;")
-        elif ch == '"':
-            out.append("&quot;")
+        elif ch in "&<>\"'":
+            # macOS' Layout-Parser verlangt diese Zeichen als Zeichencode, nicht als &lt; usw.
+            out.append("&#x%04X;" % o)
         else:
             out.append(ch)
     return '"' + "".join(out) + '"'

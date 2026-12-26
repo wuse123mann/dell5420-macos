@@ -24,3 +24,4 @@
 | 26.12.2026 | WhateverXe 0.9.0, AMFIAnchor 0.1.2 + AMFIAnchorInjector statt AMFIPass Mod | Graphics 0.4.6 ist mit der AMFIAnchor-CA signiert |
 | 26.12.2026 | Internes Mikrofon bestätigt (alcid=11) | |
 | 26.12.2026 | VoodooPS2: ISO-Layout, Strg ↔ Windows-Taste getauscht (Strg = Cmd); Tastaturlayout „Deutsch PC“ | deutsche PC-Tastatur wie unter Windows |
+| 26.12.2026 | Layout „Deutsch PC“ 1.1: < > & " ' als Zeichencode | macOS ignorierte &lt; usw., die <-Taste gab nichts aus |
