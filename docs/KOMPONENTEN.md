@@ -14,8 +14,9 @@
 | --- | --- | --- |
 | Lilu | 1.7.2 | https://github.com/acidanthera/Lilu |
 | VirtualSMC, SMCBatteryManager, SMCProcessor | 1.3.8 | https://github.com/acidanthera/VirtualSMC |
-| WhateverXe | 0.8.0 | https://github.com/b00t0x/WhateverXe |
-| AMFIPass (Mod) | 1.4.1 | https://github.com/b00t0x/WhateverXe-Graphics (extras) |
+| AMFIAnchor | 0.1.2 | https://github.com/b00t0x/AMFIAnchor |
+| AMFIAnchorInjector | 1.0.0 | https://github.com/b00t0x/AMFIAnchor/tree/main/Injectors |
+| WhateverXe | 0.9.0 | https://github.com/b00t0x/WhateverXe |
 | AppleALC | 1.9.8 | https://github.com/acidanthera/AppleALC |
 | SimpleHDA | 1.0.0 | https://github.com/laobamac/SimpleHDA |
 | RestrictEvents | 1.1.6 | https://github.com/acidanthera/RestrictEvents |
@@ -48,7 +49,7 @@ Nicht gemappt: USR1/USR2, SS03/SS04 (laut ACPI unbenutzt).
 
 | Paket | Version | Quelle |
 | --- | --- | --- |
-| WhateverXe-Graphics | 0.4.1 (zu WhateverXe 0.8.0) | https://github.com/b00t0x/WhateverXe-Graphics/releases |
+| WhateverXe-Graphics | 0.4.6 (zu WhateverXe 0.9.0) | https://github.com/b00t0x/WhateverXe-Graphics/releases |
 | SimpleHDA-HAL | 1.0.0 | https://github.com/laobamac/SimpleHDA/releases |
 | USBToolBox (Windows) | 0.2 | https://github.com/USBToolBox/tool/releases |
 

@@ -1,7 +1,7 @@
 # Dell Latitude 5420 · macOS 26 Tahoe · OpenCore 1.0.8
 
 OpenCore-EFI für ein **Dell Latitude 5420** (Tiger Lake, i7-1185G7, Iris Xe `8086:9A49`) mit macOS 26 Tahoe, parallel zu Windows und Ubuntu.
-Stand: 17.11.2026.
+Stand: 26.12.2026.
 
 ![Boot-Menü (ungefähre Vorschau)](docs/OpenCore-Vorschau.png)
 
@@ -10,7 +10,7 @@ Stand: 17.11.2026.
 | Bereich | Status | Lösung |
 | --- | --- | --- |
 | Booten / Installation | ✅ läuft | `AppleXcpmExtraMsrs` (sonst Hänger bei `EXITBS:START`), HfsPlus.efi statt OpenHfsPlus |
-| Grafik Iris Xe | ✅ Metal, Transparenz | WhateverXe 0.8.0 + WhateverXe-Graphics 0.4.1 |
+| Grafik Iris Xe | ✅ Metal, Transparenz | WhateverXe 0.9.0 + WhateverXe-Graphics 0.4.6, AMFIAnchor 0.1.2 |
 | Ton (Lautsprecher, Kopfhörer) | ✅ läuft | AppleALC (`alcid=11`) + SimpleHDA 1.0.0 |
 | WLAN (AX201) | ✅ läuft | AirportItlwm-Tahoe 2.4.0-alpha |
 | LAN (I219-LM) | ✅ | IntelMausi 1.0.8 |
@@ -20,7 +20,7 @@ Stand: 17.11.2026.
 | Helligkeit (Fn-Tasten) | ✅ läuft (bestätigt 17.11.) | SSDT-BRT6 + exakter XOSI-Patch, siehe [Helligkeitstasten](#helligkeitstasten) |
 | USB-Map | ⚠️ eingebaut, noch nicht bestätigt | UTBMap.kext aus den ACPI-Tabellen |
 | Bluetooth | ✅ läuft (bestätigt 17.11.) | IntelBluetoothFirmware/IntelBTPatcher 2.5.1, Port HS10 in der USB-Map als intern |
-| Internes Mikrofon | ❓ nicht getestet | hängt laut NHLT am Realtek-Codec, nicht am DSP, siehe [Mikrofon](#mikrofon) |
+| Internes Mikrofon | ✅ läuft (bestätigt 26.12.) | Realtek-Codec über AppleALC `alcid=11` + SimpleHDA, siehe [Mikrofon](#mikrofon) |
 | Linux im OpenCore-Menü | ✅ wird angezeigt | OpenLinuxBoot + ext4 |
 | Boot-Menü grafisch | ✅ | OpenCanopy, Theme GoldenGate, eigenes Linux-Symbol |
 | Ruhezustand | ❌ nicht validiert (WhateverXe) | Ruhezustand abschalten, siehe unten |
@@ -56,6 +56,7 @@ docs/                    Vorschau, Changelog, Komponenten
 | --- | --- |
 | SMBIOS | MacBookPro16,2 (zufällig erzeugte Seriennummer, für ein eigenes Gerät neu erzeugen: `macserial -m MacBookPro16,2 -g`) |
 | CPU | `Cpuid1Data E5060700…` (Ice Lake), `AppleXcpmCfgLock`, **`AppleXcpmExtraMsrs`** |
+| AMFI | AMFIAnchor 0.1.2 + AMFIAnchorInjector direkt nach Lilu (MinKernel 20.0.0, MaxKernel 25.99.99), AMFI bleibt aktiv |
 | Booter | `DevirtualiseMmio`, MmioWhitelist `0xC0000000` (PCIe ECAM) und `0xFF000000`, `RebuildAppleMemoryMap`, `SyncRuntimePermissions` |
 | boot-args | `keepsyms=1 debug=0x100 -allow3d -disablegfxfirmware -igfxdvmt alcid=11 revpatch=sbvmm shda-lang=de` |
 | SIP | `csr-active-config = 03080000` (0x803, von WhateverXe Graphics vorgeschrieben) |
@@ -116,8 +117,8 @@ Ohne WLAN im Installer: Netzwerkkabel (IntelMausi ist aktiv).
 
 ### Nach der Installation
 1. macOS-Version prüfen: **26.7 oder neuer** (getestet: 25G332).
-2. **WhateverXe-Graphics 0.4.1** installieren: https://github.com/b00t0x/WhateverXe-Graphics/releases
-   Kext (EFI) und Grafik-Paket gehören zusammen: WhateverXe 0.8.0 ↔ Graphics 0.4.x. Bei Updates immer erst das Paket installieren, dann die Kext tauschen, dann neu starten. Nicht passende Versionen → verfärbtes Apple-Logo, dann schwarz.
+2. **WhateverXe-Graphics 0.4.6** installieren: https://github.com/b00t0x/WhateverXe-Graphics/releases
+   Kext (EFI) und Grafik-Paket gehören zusammen: WhateverXe 0.9.0 ↔ Graphics 0.4.6. Seit Graphics 0.4.6 sind die Grafiktreiber mit einer neuen Zertifizierungsstelle signiert, deshalb lädt die EFI **AMFIAnchor + AMFIAnchorInjector** statt AMFIPass Mod. Prüfen: `ioreg -r -c AMFIAnchor -l` → `InstallStatus = 1`. Bei Updates immer erst das Paket installieren, dann die Kext tauschen, dann neu starten. Nicht passende Versionen → verfärbtes Apple-Logo, dann schwarz.
 3. Optional **SimpleHDA-HAL** (bessere CoreAudio-Integration): https://github.com/laobamac/SimpleHDA/releases
 4. Ruhezustand abschalten:
    ```sh
@@ -140,9 +141,7 @@ Dell meldet Fn-Helligkeit so: EC-Ereignis `_Q66` → `NEVT` → `SMIE` → `SMEE
 Läuft (bestätigt 17.11.). Falls es nach einem BIOS- oder macOS-Update ausfällt: Ordner `Diagnose` verwenden (siehe [Diagnose/LIESMICH.md](Diagnose/LIESMICH.md)). In TextEdit erscheinen dann Buchstaben für jede erreichte Station: `q` = `_Q66`, `s` = `SMEE`, `d` = OSID ok, `b` = `BRT6`.
 
 ## Mikrofon
-Laut ACPI-Tabelle **NHLT** hat der 5420 **keine** Mikrofone am Intel-Audio-DSP (nur zwei Bluetooth-SSP-Endpunkte). DSP-Treiber wie TGLDmic oder HP250Dmic helfen hier daher nicht.
-Das interne Mikrofon hängt vermutlich am Digital-Mic-Eingang des ALC236 (Knoten `0x12`), den alle ALC236-Layouts von AppleALC einbinden.
-Test: Systemeinstellungen → Ton → Eingang. Falls stumm, `alcid=` nacheinander auf `69` (Dell Ice Lake), `68` (Vostro 5401), `54` (Inspiron 5488) ändern und Lautsprecher/Kopfhörer mitprüfen.
+Läuft mit dem Standard-Layout `alcid=11` (bestätigt 26.12.). Laut ACPI-Tabelle **NHLT** hat der 5420 keine Mikrofone am Intel-Audio-DSP, sie hängen am ALC236. DSP-Treiber wie TGLDmic oder HP250Dmic sind daher nicht nötig.
 
 ## Bekannte Probleme
 - **Ruhezustand** ist mit WhateverXe nicht validiert.

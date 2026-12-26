@@ -21,3 +21,5 @@
 | 17.11.2026 | Fn-Helligkeitstasten und Bluetooth bestätigt | |
 | 17.11.2026 | Einfrieren der Bluetooth-Einstellungen nicht mehr aufgetreten, aus „Bekannte Probleme“ entfernt | |
 | 17.11.2026 | SMBIOS im Repo durch neu erzeugte Werte ersetzt | echte Seriennummer nicht im Repo |
+| 26.12.2026 | WhateverXe 0.9.0, AMFIAnchor 0.1.2 + AMFIAnchorInjector statt AMFIPass Mod | Graphics 0.4.6 ist mit der AMFIAnchor-CA signiert |
+| 26.12.2026 | Internes Mikrofon bestätigt (alcid=11) | |
