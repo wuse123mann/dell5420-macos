@@ -25,3 +25,4 @@
 | 26.12.2026 | Internes Mikrofon bestätigt (alcid=11) | |
 | 26.12.2026 | VoodooPS2: ISO-Layout, Strg ↔ Windows-Taste getauscht (Strg = Cmd); Tastaturlayout „Deutsch PC“ | deutsche PC-Tastatur wie unter Windows |
 | 26.12.2026 | Layout „Deutsch PC“ 1.1: < > & " ' als Zeichencode | macOS ignorierte &lt; usw., die <-Taste gab nichts aus |
+| 27.12.2026 | VoodooI2C Nightly 2134ba8, VoodooPS2Mouse/-Trackpad deaktiviert | springender Zeiger und Ruckeln (GPIO-Interrupt feuerte mehrfach, Fix #595) |

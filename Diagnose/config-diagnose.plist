@@ -710,9 +710,9 @@
 				<key>BundlePath</key>
 				<string>VoodooPS2Controller.kext/Contents/PlugIns/VoodooPS2Mouse.kext</string>
 				<key>Comment</key>
-				<string>PS/2 mouse fallback</string>
+				<string>Disabled: touchpad runs on I2C (PS/2 duplicate caused cursor issues)</string>
 				<key>Enabled</key>
-				<true/>
+				<false/>
 				<key>ExecutablePath</key>
 				<string>Contents/MacOS/VoodooPS2Mouse</string>
 				<key>MaxKernel</key>
@@ -728,9 +728,9 @@
 				<key>BundlePath</key>
 				<string>VoodooPS2Controller.kext/Contents/PlugIns/VoodooPS2Trackpad.kext</string>
 				<key>Comment</key>
-				<string>PS/2 trackpad fallback</string>
+				<string>Disabled: touchpad runs on I2C (PS/2 duplicate caused cursor issues)</string>
 				<key>Enabled</key>
-				<true/>
+				<false/>
 				<key>ExecutablePath</key>
 				<string>Contents/MacOS/VoodooPS2Trackpad</string>
 				<key>MaxKernel</key>
@@ -800,7 +800,7 @@
 				<key>BundlePath</key>
 				<string>VoodooI2C.kext</string>
 				<key>Comment</key>
-				<string>I2C controller (nightly 0271bbd: Tiger Lake I2C + GPIO INT34C5)</string>
+				<string>I2C controller (nightly 2134ba8: Tiger Lake I2C + GPIO INT34C5, GPIO interrupt type fix)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>

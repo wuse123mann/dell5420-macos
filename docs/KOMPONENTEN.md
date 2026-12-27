@@ -26,7 +26,7 @@
 | USBToolBox | 1.2.0 | https://github.com/USBToolBox/kext |
 | UTBMap | eigene Map | aus ACPI erzeugt, 12 Ports, XHCI `8086:A0ED` |
 | VoodooPS2Controller (+ Keyboard, Mouse, Trackpad) | 2.3.7 | https://github.com/acidanthera/VoodooPS2 |
-| VoodooI2C (+ GPIO, Services, VoodooInput), VoodooI2CHID | Nightly `0271bbd` (10.11.2026) | https://github.com/dortania/build-repo |
+| VoodooI2C (+ GPIO, Services, VoodooInput), VoodooI2CHID | Nightly `2134ba8` (21.12.2026) | https://github.com/dortania/build-repo |
 | IntelMausi | 1.0.8 | https://github.com/acidanthera/IntelMausi |
 | AirportItlwm (Tahoe) | 2.4.0-alpha | laobamac, über https://github.com/JulioNectar/Hackintosh-XPS13Plus-IrisXe-Tahoe |
 | IntelBluetoothFirmware, IntelBTPatcher | 2.5.1 | wie oben |

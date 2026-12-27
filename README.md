@@ -14,7 +14,7 @@ Stand: 26.12.2026.
 | Ton (Lautsprecher, Kopfhörer) | ✅ läuft | AppleALC (`alcid=11`) + SimpleHDA 1.0.0 |
 | WLAN (AX201) | ✅ läuft | AirportItlwm-Tahoe 2.4.0-alpha |
 | LAN (I219-LM) | ✅ | IntelMausi 1.0.8 |
-| Touchpad mit Gesten | ✅ läuft | VoodooI2C Nightly `0271bbd` + SSDT-XOSI |
+| Touchpad mit Gesten | ✅ läuft | VoodooI2C Nightly `2134ba8` + SSDT-XOSI, PS/2-Maus/-Trackpad aus |
 | Tastatur | ✅ | VoodooPS2, deutsche PC-Belegung: ISO, Strg = Cmd, Layout „Deutsch PC“, siehe [keyboard/](keyboard/LIESMICH.md) |
 | Helligkeit (Regler) | ✅ | SSDT-PNLF (UID 19 für WhateverXe) |
 | Helligkeit (Fn-Tasten) | ✅ läuft (bestätigt 17.11.) | SSDT-BRT6 + exakter XOSI-Patch, siehe [Helligkeitstasten](#helligkeitstasten) |
@@ -153,7 +153,7 @@ Läuft mit dem Standard-Layout `alcid=11` (bestätigt 26.12.). Laut ACPI-Tabelle
 - **Bootet nicht:** Notfall-Stick.
 - **Textausgabe sehen:** `config-verbose.plist` → `EFI/OC/config.plist`.
 - **Grafikprobleme:** boot-arg `-wexoff`.
-- **Touchpad reagiert nicht:** `-vi2c-force-polling`. Zwei Zeiger: `VoodooPS2Mouse`/`VoodooPS2Trackpad` deaktivieren.
+- **Touchpad reagiert nicht:** `-vi2c-force-polling`. VoodooPS2Mouse/-Trackpad sind deaktiviert (sonst doppelte Eingabe).
 - **Ton aus:** `-shdaoff` deaktiviert SimpleHDA.
 - **Linux fehlt im Menü:** OpenLinuxBoot kann kein LVM (z. B. Ubuntu mit Verschlüsselung). Dann über F12.
 
